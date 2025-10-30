@@ -1,0 +1,719 @@
+/*
+ * CSS for Tafaqquh Fiddin Website
+ * Revised Style Overhaul
+ * Fonts: Poppins for Headings/UI, Times New Roman for Body
+ */
+
+/* === VARIABLE & GLOBAL RESET === */
+:root {
+    --green-primary: #1B5E20; /* Dark Green */
+    --beige-bg: #F7F5F2;      /* A softer, cleaner Beige */
+    --white: #FFFFFF;         /* White */
+    --gold-accent: #C09553;    /* A more subtle Gold */
+    --gray-text: #4A4A4A;
+    --dark-gray: #333333;
+    --font-heading: 'Poppins', sans-serif;
+    --font-body: 'Poppins', sans-serif;
+    --shadow-light: 0 4px 10px rgba(0, 0, 0, 0.06);
+    --shadow-strong: 0 8px 25px rgba(0, 0, 0, 0.12);
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --transition-smooth: 0.3s ease-in-out;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.7;
+    font-size: 17px;
+    color: var(--gray-text);
+    background-color: var(--beige-bg);
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--green-primary);
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+a {
+    color: var(--green-primary);
+    text-decoration: none;
+    transition: color var(--transition-smooth);
+}
+
+a:hover {
+    color: var(--gold-accent);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+}
+
+.section {
+    padding: 4rem 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70px;
+    height: 3px;
+    background: linear-gradient(to right, var(--gold-accent), var(--green-primary));
+}
+
+/* === HEADER & NAVBAR (Refined) === */
+.main-header {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    box-shadow: var(--shadow-light);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--green-primary);
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--green-primary);
+    white-space: nowrap; /* Prevents text from wrapping */
+}
+
+.navbar-brand .logo {
+    height: 60px;
+    margin-right: 12px;
+    transition: transform 0.3s ease; 
+}
+
+.navbar-brand:hover .logo {
+    transform: scale(1.05); /* Subtle scale effect on hover */
+}
+
+.navbar-nav {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+.navbar-nav > li > a {
+    padding: 1rem 1.2rem;
+    color: var(--dark-gray);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1rem;
+    position: relative;
+    transition: color var(--transition-smooth);
+    display: flex; /* Make it a flex container */
+    align-items: center; /* Align text and arrow */
+}
+
+/* Underline effect removed for a cleaner look */
+.navbar-nav > li > a:hover,
+.navbar-nav > li.active > a {
+    color: var(--green-primary);
+}
+
+.nav-item.dropdown {
+    position: relative;
+}
+
+.dropdown-toggle i {
+    font-size: 0.7rem;
+    margin-left: 8px; /* Adjusted margin */
+    transition: transform var(--transition-smooth);
+}
+
+.dropdown:hover .dropdown-toggle i {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--white);
+    list-style: none;
+    min-width: 220px;
+    box-shadow: var(--shadow-strong);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    border-top: 3px solid var(--gold-accent);
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 1001;
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.dropdown-menu a {
+    padding: 0.8rem 1.5rem;
+    display: block;
+    white-space: nowrap;
+    font-family: var(--font-heading);
+    font-weight: 500;
+    color: var(--dark-gray);
+    transition: background-color var(--transition-smooth), color var(--transition-smooth);
+}
+
+.dropdown-menu a:hover {
+    background-color: var(--green-primary);
+    color: var(--white);
+}
+
+.hamburger-menu {
+    display: none;
+    font-size: 1.8rem;
+    color: var(--green-primary);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+/* === HERO SECTION (CAROUSEL) === */
+.hero-section {
+    position: relative;
+    color: var(--white);
+    overflow: hidden;
+    height: 65vh; /* Set a specific height (65% of viewport height) */
+}
+
+.hero-carousel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Style the images within the slick-track */
+.hero-carousel .slick-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Makes img behave like a background image */
+}
+
+/* The container slick creates needs to be full height */
+.hero-carousel .slick-list, .hero-carousel .slick-track {
+    height: 100%;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(27, 94, 32, 0.70);
+    z-index: 2;
+}
+
+.hero-content {
+    position: absolute; /* Change to absolute positioning */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Center both horizontally and vertically */
+    z-index: 3;
+    text-align: center;
+    padding: 2rem; /* Remove excessive top/bottom padding */
+}
+
+.hero-content h1 {
+    font-size: 3.2rem;
+    font-family: var(--font-heading);
+    color: var(--white);
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    font-family: var(--font-body);
+    color: var(--beige-bg);
+    max-width: 700px;
+    margin: 0 auto 2rem;
+}
+
+/* Ticker */
+.hero-announcement-ticker {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 4;
+    background-color: rgba(0, 0, 0, 0.35);
+    border-top: 1px solid var(--gold-accent);
+    padding: 0.7rem 0;
+    overflow: hidden;
+}
+.hero-announcement-ticker .ticker-label {
+    background-color: var(--gold-accent);
+    color: var(--dark-gray);
+    padding: 0.4rem 0.8rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+}
+.hero-announcement-ticker marquee { color: var(--white); font-family: var(--font-body); }
+.hero-announcement-ticker .ticker-separator { color: var(--gold-accent); margin: 0 1.5rem; }
+.hero-announcement-ticker .ticker-container { display: flex; align-items: center; }
+.hero-announcement-ticker .ticker-content { flex-grow: 1; margin-left: 1.5rem; overflow: hidden; }
+
+
+/* === NEW: MAIN INFO CARDS SECTION === */
+.main-info-cards {
+    padding: 5rem 0;
+    background: var(--beige-bg);
+}
+
+.info-card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    text-align: center;
+}
+
+.info-card {
+    background: var(--white);
+    padding: 2.5rem 1.5rem;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-light);
+    transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+    border-bottom: 4px solid var(--green-primary);
+}
+
+.info-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-strong);
+    border-color: var(--gold-accent);
+}
+
+.info-card .card-icon {
+    font-size: 3.5rem;
+    color: var(--gold-accent);
+    margin-bottom: 1.5rem;
+    line-height: 1;
+}
+
+.info-card .card-title {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--dark-gray);
+    margin-bottom: 0.5rem;
+}
+
+.info-card .card-value {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--green-primary);
+    margin-bottom: 1rem;
+}
+
+.info-card .card-description {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--gray-text);
+    margin-bottom: 1.5rem;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 0.8rem 1.8rem;
+    background: var(--green-primary);
+    color: var(--white);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    transition: background-color var(--transition-smooth), transform var(--transition-smooth);
+}
+
+.btn-primary:hover {
+    background: var(--gold-accent);
+    color: var(--dark-gray);
+    transform: scale(1.05);
+}
+
+/* === RESTORED: LATEST NEWS SECTION === */
+.latest-news {
+    padding: 5rem 0;
+    background: #fff;
+}
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); /* Wider cards, responsive columns */
+    gap: 2.5rem;
+}
+.news-card {
+    background-color: var(--white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-light);
+    overflow: hidden;
+    display: flex;
+    flex-direction: row; /* Changed to row for horizontal layout */
+    transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+    border: 1px solid #eee;
+    align-items: center; /* Vertically center items within the card */
+}
+.news-card-img-wrapper {
+    width: 300px; /* Fixed width for the image */
+    height: 200px; /* Keep image height at 200px */
+    flex-shrink: 0; /* Prevent image from shrinking */
+    overflow: hidden;
+    display: flex; /* Make it a flex container */
+    align-items: center; /* Center vertically */
+    justify-content: center; /* Center horizontally */
+    margin-left: 10px;
+}
+.news-card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 70%; /* Shift vertical position downwards */
+    transition: transform 0.5s ease;
+}
+.news-card:hover .news-card-img-wrapper img {
+    transform: scale(1.1);
+}
+.news-card-body {
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+.news-card-date {
+    font-size: 0.9rem;
+    color: var(--gold-accent);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+.news-card-title {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+.news-card-title a {
+    color: var(--dark-gray);
+}
+.news-card-body p {
+    flex-grow: 1;
+    margin-bottom: 1.5rem;
+    font-family: var(--font-body);
+}
+.btn-read-more {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    background-color: var(--green-primary);
+    color: var(--white);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    transition: background-color var(--transition-smooth), transform var(--transition-smooth);
+    align-self: flex-start;
+}
+.btn-read-more:hover {
+    background-color: var(--gold-accent);
+    color: var(--dark-gray);
+    transform: translateX(5px);
+}
+.btn-read-more i {
+    margin-left: 8px;
+}
+
+/* === NEW: GALLERY PREVIEW SECTION === */
+.gallery-preview {
+    padding: 5rem 0;
+}
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-light);
+}
+.gallery-item img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+.gallery-item .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    display: flex;
+    align-items: flex-end;
+    padding: 1rem;
+    opacity: 0;
+    transition: opacity var(--transition-smooth);
+}
+.gallery-item:hover .overlay {
+    opacity: 1;
+}
+.gallery-item .overlay-title {
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.1rem;
+    transform: translateY(10px);
+    transition: transform var(--transition-smooth);
+}
+.gallery-item:hover .overlay-title {
+    transform: translateY(0);
+}
+.text-center {
+    text-align: center;
+}
+
+
+/* === OTHER SECTIONS (Styling for pages like ulya, wustho etc.) === */
+.page-content {
+    background: var(--white);
+    padding: 3rem;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-light);
+    margin-bottom: 4rem;
+}
+
+.page-content h1, .page-content h2, .page-content h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.page-content p {
+    margin-bottom: 1rem;
+}
+
+.page-content ul, .page-content ol {
+    margin-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.page-content blockquote {
+    border-left: 4px solid var(--gold-accent);
+    padding-left: 1.5rem;
+    margin: 1.5rem 0;
+    font-style: italic;
+    color: var(--gray-text);
+}
+
+/* === FOOTER === */
+.main-footer {
+    background-color: var(--dark-gray);
+    color: var(--beige-bg);
+    padding: 4rem 0 1.5rem;
+    border-top: 5px solid var(--green-primary);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.footer-title {
+    font-family: var(--font-heading);
+    color: var(--gold-accent);
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.footer-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 40px;
+    height: 2px;
+    background-color: var(--beige-bg);
+}
+
+.footer-section p, .footer-section li {
+    margin-bottom: 0.8rem;
+    color: #ccc;
+    font-family: var(--font-body);
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section a {
+    color: #ccc;
+    transition: color var(--transition-smooth), padding-left var(--transition-smooth);
+}
+
+.footer-section a:hover {
+    color: var(--white);
+    padding-left: 5px;
+}
+
+.contact p i, .social-icons a i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+    color: var(--gold-accent);
+}
+
+.social-icons a {
+    display: inline-block;
+    color: var(--beige-bg);
+    font-size: 1.4rem;
+    margin-right: 1rem;
+    transition: color var(--transition-smooth), transform var(--transition-smooth);
+}
+
+.social-icons a:hover {
+    color: var(--gold-accent);
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(245, 245, 220, 0.1);
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+/* === RESPONSIVE DESIGN === */
+@media (max-width: 992px) {
+    .navbar-menu {
+        display: none;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background-color: var(--white);
+        box-shadow: var(--shadow-light);
+        flex-direction: column;
+    }
+
+    .navbar-menu.active {
+        display: flex;
+    }
+
+    .navbar-nav {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .navbar-nav > li {
+        width: 100%;
+    }
+
+    .navbar-nav > li > a {
+        padding: 1rem;
+        border-bottom: 1px solid #eee;
+        text-align: center;
+    }
+
+    .dropdown-menu {
+        position: static;
+        box-shadow: none;
+        border: none;
+        width: 100%;
+        display: none;
+        background-color: var(--beige-bg);
+    }
+    
+    .dropdown:hover .dropdown-menu {
+        display: none;
+    }
+
+    .dropdown.open .dropdown-menu {
+        display: block;
+    }
+
+    .dropdown-toggle i {
+        float: right;
+        margin-top: 3px;
+    }
+
+    .hamburger-menu {
+        display: block;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    body { font-size: 16px; }
+    .section { padding: 3rem 0; }
+    .section-title { font-size: 1.8rem; }
+    .hero-content h1 { font-size: 2rem; }
+    .hero-content p { font-size: 1rem; }
+    .hero-announcement-ticker .ticker-label { display: none; }
+}
