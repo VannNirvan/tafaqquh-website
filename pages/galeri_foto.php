@@ -4,12 +4,14 @@ include_once __DIR__ . '/../includes/header.php';
 // db_connection.php is now included via header.php
 ?>
 
-<div class="container" style="margin-top: 4rem; margin-bottom: 4rem;">
-    <div class="page-content">
-        <h1 style="text-align: center; margin-bottom: 2rem;"><?php echo htmlspecialchars($page_title); ?></h1>
-        <p style="text-align: center; max-width: 700px; margin: 0 auto 3rem auto;">Dokumentasi visual berbagai kegiatan dan momen berharga di Lembaga Pengajian Diniah Tafaqquh Fiddin.</p>
+<div class="bg-[#F7F5F2] py-16">
+    <div class="container mx-auto px-4">
+        <div class="max-w-7xl mx-auto text-center mb-12">
+            <h1 class="text-3xl md:text-4xl font-bold text-[#1B5E20]"><?php echo htmlspecialchars($page_title); ?></h1>
+            <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">Dokumentasi visual berbagai kegiatan dan momen berharga di Lembaga Pengajian Diniah Tafaqquh Fiddin.</p>
+        </div>
         
-        <div class="gallery-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             <?php
             $sql = "SELECT id, judul_foto, path_file, tanggal_upload FROM galeri_foto ORDER BY tanggal_upload DESC";
             $result = $conn->query($sql);
@@ -18,29 +20,22 @@ include_once __DIR__ . '/../includes/header.php';
                 while($foto = $result->fetch_assoc()):
                     $image_path = BASE_URL . 'assets/uploads/' . htmlspecialchars($foto['path_file']);
             ?>
-                    <div class="gallery-item" style="border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); position: relative;">
-                        <a href="<?php echo $image_path; ?>" target="_blank" title="<?php echo htmlspecialchars($foto['judul_foto']); ?>">
-                            <img src="<?php echo $image_path; ?>" alt="<?php echo htmlspecialchars($foto['judul_foto']); ?>" loading="lazy" style="width: 100%; height: 250px; object-fit: cover; display: block; transition: transform .3s ease;">
-                            <div class="overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); padding: 2rem 1rem 1rem 1rem; color: white;">
-                                <p style="margin: 0; font-weight: 600; font-family: var(--font-heading); transform: translateY(10px); transition: transform .3s ease;"><?php echo htmlspecialchars($foto['judul_foto']); ?></p>
-                            </div>
-                        </a>
-                    </div>
+                    <a href="<?php echo $image_path; ?>" target="_blank" title="<?php echo htmlspecialchars($foto['judul_foto']); ?>" class="group relative block rounded-lg overflow-hidden shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#C09553]">
+                        <img src="<?php echo $image_path; ?>" alt="<?php echo htmlspecialchars($foto['judul_foto']); ?>" loading="lazy" class="w-full h-64 object-cover transform group-hover:scale-110 transition-transform duration-500 ease-in-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <p class="text-white font-semibold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300"><?php echo htmlspecialchars($foto['judul_foto']); ?></p>
+                        </div>
+                    </a>
             <?php
                 endwhile;
             else:
-                echo '<p style="grid-column: 1 / -1; text-align: center;">Belum ada foto di galeri.</p>';
+                echo '<p class="col-span-full text-center text-gray-500 py-12">Belum ada foto di galeri.</p>';
             endif;
             $conn->close();
             ?>
         </div>
     </div>
 </div>
-
-<style>
-.gallery-item a:hover img { transform: scale(1.1); }
-.gallery-item a:hover .overlay p { transform: translateY(0); }
-</style>
 
 <?php 
 include_once __DIR__ . '/../includes/footer.php'; 

@@ -1,34 +1,25 @@
 <?php
+require_once '../includes/db_connection.php';
 require_once 'auth.php';
-require_master_role();
 
-$user_id_to_delete = isset($_GET['id']) ? intval($_GET['id']) : 0;
+if (isset($_GET['id']) && !empty($_GET['id'])) {
+    $id = $_GET['id'];
 
-// --- SECURITY CHECK: TIDAK BISA HAPUS DIRI SENDIRI ---
-if ($user_id_to_delete === $_SESSION['id']) {
-    header("location: manage_users.php?status=error&message=Anda tidak dapat menghapus akun Anda sendiri.");
-    exit;
-}
-
-if ($user_id_to_delete <= 0) {
-    header("location: manage_users.php");
-    exit;
-}
-
-// Hapus data dari database
-$sql = "DELETE FROM users WHERE id = ?";
-if ($stmt = $conn->prepare($sql)) {
-    $stmt->bind_param("i", $user_id_to_delete);
-    if ($stmt->execute()) {
-        header("location: manage_users.php?status=success");
-    } else {
-        header("location: manage_users.php?status=error&message=Gagal menghapus pengguna.");
+    $sql = "DELETE FROM users WHERE id = ?";
+    if ($stmt = $conn->prepare($sql)) {
+        $stmt->bind_param("i", $id);
+        if ($stmt->execute()) {
+            header("location: manage_users.php?status=success_delete");
+            exit();
+        } else {
+            header("location: manage_users.php?status=error&message=Gagal menghapus user.");
+            exit();
+        }
+        $stmt->close();
     }
-    $stmt->close();
+    $conn->close();
 } else {
-    header("location: manage_users.php?status=error&message=Query error.");
+    header("location: manage_users.php?status=error&message=ID user tidak valid.");
+    exit();
 }
-
-$conn->close();
-exit;
 ?>

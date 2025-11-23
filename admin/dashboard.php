@@ -9,50 +9,37 @@ $total_foto = $conn->query("SELECT COUNT(id) as total FROM galeri_foto")->fetch_
 $total_video = $conn->query("SELECT COUNT(id) as total FROM galeri_video")->fetch_assoc()['total'];
 $total_users = $conn->query("SELECT COUNT(id) as total FROM users")->fetch_assoc()['total'];
 
+$stats = [
+    ['title' => 'Total Berita', 'count' => $total_berita, 'icon' => 'fa-newspaper', 'colors' => 'bg-[#e7f3ff] text-[#0d6efd]'],
+    ['title' => 'Total Foto', 'count' => $total_foto, 'icon' => 'fa-images', 'colors' => 'bg-[#dcfce7] text-[#198754]'],
+    ['title' => 'Total Video', 'count' => $total_video, 'icon' => 'fa-video', 'colors' => 'bg-[#ffe5e7] text-[#dc3545]'],
+    ['title' => 'Total User', 'count' => $total_users, 'icon' => 'fa-users', 'colors' => 'bg-[#fff3d8] text-[#ffc107]'],
+];
+
 ?>
 
-<div class="stats-grid">
-    <!-- Card Berita -->
-    <div class="stat-card berita">
-        <div class="icon"><i class="fas fa-newspaper"></i></div>
-        <div class="info">
-            <h4>Total Berita</h4>
-            <p><?php echo $total_berita; ?></p>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+    <?php foreach ($stats as $stat): ?>
+    <div class="bg-white p-6 rounded-lg shadow-md flex items-center hover:shadow-lg hover:-translate-y-1 transition-all">
+        <div class="text-3xl rounded-full w-16 h-16 flex items-center justify-center mr-4 <?php echo $stat['colors']; ?>">
+            <i class="fas <?php echo $stat['icon']; ?>"></i>
+        </div>
+        <div>
+            <h4 class="text-gray-500 text-sm"><?php echo $stat['title']; ?></h4>
+            <p class="text-2xl font-bold text-gray-800"><?php echo $stat['count']; ?></p>
         </div>
     </div>
-
-    <!-- Card Galeri Foto -->
-    <div class="stat-card foto">
-        <div class="icon"><i class="fas fa-images"></i></div>
-        <div class="info">
-            <h4>Total Foto</h4>
-            <p><?php echo $total_foto; ?></p>
-        </div>
-    </div>
-
-    <!-- Card Galeri Video -->
-    <div class="stat-card video">
-        <div class="icon"><i class="fas fa-video"></i></div>
-        <div class="info">
-            <h4>Total Video</h4>
-            <p><?php echo $total_video; ?></p>
-        </div>
-    </div>
-
-    <!-- Card User -->
-    <div class="stat-card users">
-        <div class="icon"><i class="fas fa-users"></i></div>
-        <div class="info">
-            <h4>Total User</h4>
-            <p><?php echo $total_users; ?></p>
-        </div>
-    </div>
+    <?php endforeach; ?>
 </div>
 
-<div class="form-card">
-    <h3>Selamat Datang di Panel Admin</h3>
-    <p style="margin-top: 1rem; color: var(--text-muted);">Gunakan menu di samping untuk mengelola konten website Tafaqquh Fiddin.</p>
-    <p style="margin-top: 0.5rem; color: var(--text-muted);">Anda login sebagai <strong><?php echo htmlspecialchars($_SESSION['nama_lengkap']); ?></strong> dengan hak akses <strong><?php echo htmlspecialchars($_SESSION['role']); ?></strong>.</p>
+<div class="bg-white p-8 rounded-lg shadow-md">
+    <h3 class="text-xl font-semibold text-gray-800">Selamat Datang di Panel Admin</h3>
+    <p class="mt-2 text-gray-600">Gunakan menu di samping untuk mengelola konten website Tafaqquh Fiddin.</p>
+    <p class="mt-1 text-gray-600">Anda login sebagai <strong class="font-semibold"><?php echo htmlspecialchars($_SESSION['nama_lengkap']); ?></strong> dengan hak akses <strong class="font-semibold"><?php echo htmlspecialchars($_SESSION['role']); ?></strong>.</p>
+</div>
+
+<div class="fixed bottom-0 right-0 p-4 text-xs text-gray-500 bg-gray-100 border-t border-gray-200 w-full md:w-[calc(100%-16rem)] text-right">
+    &copy; <?php echo date('Y'); ?> Tafaqquh Fiddin. All Rights Reserved.
 </div>
 
 <?php 

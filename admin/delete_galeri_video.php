@@ -1,33 +1,27 @@
 <?php
-session_start();
 require_once '../includes/db_connection.php';
+require_once 'auth.php';
 
-// Periksa otentikasi
-if (!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true) {
-    header("location: login.php");
-    exit;
-}
+if (isset($_GET['id']) && !empty($_GET['id'])) {
+    $id = $_GET['id'];
 
-$video_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
-if ($video_id <= 0) {
-    header("location: manage_galeri_video.php");
-    exit;
-}
-
-// Hapus data dari database
-$sql_delete = "DELETE FROM galeri_video WHERE id = ?";
-if ($stmt_delete = $conn->prepare($sql_delete)) {
-    $stmt_delete->bind_param("i", $video_id);
-    if ($stmt_delete->execute()) {
-        header("location: manage_galeri_video.php?status=success");
-    } else {
-        header("location: manage_galeri_video.php?status=error");
+    // Hapus record dari database
+    $sql_delete = "DELETE FROM galeri_video WHERE id = ?";
+    if ($stmt_delete = $conn->prepare($sql_delete)) {
+        $stmt_delete->bind_param("i", $id);
+        if ($stmt_delete->execute()) {
+            header("location: manage_galeri_video.php?status=success_delete");
+            exit();
+        } else {
+            // Handle error
+            header("location: manage_galeri_video.php?status=error&message=Gagal menghapus video dari database.");
+            exit();
+        }
+        $stmt_delete->close();
     }
-    $stmt_delete->close();
+    $conn->close();
 } else {
-    header("location: manage_galeri_video.php?status=error");
+    header("location: manage_galeri_video.php?status=error&message=ID video tidak valid.");
+    exit();
 }
-
-$conn->close();
-exit;
 ?>

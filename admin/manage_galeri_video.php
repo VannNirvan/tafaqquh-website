@@ -39,55 +39,68 @@ $result = $conn->query("SELECT id, judul_video, url_embed_video, tanggal_upload 
 
 ?>
 
-<?php if(!empty($error_msg)) echo '<div class="error-message">'.$error_msg.'</div>'; ?>
-<?php if(!empty($success_msg)) echo '<div class="alert alert-success" style="background-color: #d4edda; color: #155724; padding: 1rem; border-radius: var(--radius); margin-bottom: 1.5rem;">'.$success_msg.'</div>'; ?>
+<?php if(!empty($error_msg)): ?>
+    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg relative mb-6" role="alert">
+        <span class="block sm:inline"><?php echo $error_msg; ?></span>
+    </div>
+<?php endif; ?>
+<?php if(!empty($success_msg)): ?>
+    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg relative mb-6" role="alert">
+        <span class="block sm:inline"><?php echo $success_msg; ?></span>
+    </div>
+<?php endif; ?>
 
-<div class="form-card">
-    <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
-        <div class="form-group">
-            <label for="judul_video">Judul Video</label>
-            <input type="text" name="judul_video" id="judul_video" class="form-control" required>
+<!-- Add Video Form -->
+<div class="bg-white p-8 rounded-lg shadow-md mb-8">
+    <h2 class="text-xl font-bold text-gray-800 mb-6">Tambah Video Baru</h2>
+    <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post" class="space-y-6">
+        <div>
+            <label for="judul_video" class="block text-sm font-medium text-gray-700">Judul Video</label>
+            <input type="text" name="judul_video" id="judul_video" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1B5E20]" required>
         </div>
-        <div class="form-group">
-            <label for="url_embed_video">URL Video YouTube</label>
-            <input type="text" name="url_embed_video" id="url_embed_video" class="form-control" placeholder="Contoh: https://www.youtube.com/watch?v=xxxxxxxxxxx" required>
+        <div>
+            <label for="url_embed_video" class="block text-sm font-medium text-gray-700">URL Video YouTube</label>
+            <input type="text" name="url_embed_video" id="url_embed_video" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1B5E20]" placeholder="Contoh: https://www.youtube.com/watch?v=xxxxxxxxxxx" required>
         </div>
-        <div class="form-group">
-            <button type="submit" name="submit_video" class="btn btn-submit">Simpan Video</button>
+        <div>
+            <button type="submit" name="submit_video" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-[#1B5E20] hover:bg-[#103d13]">Simpan Video</button>
         </div>
     </form>
 </div>
 
-<div class="form-card" style="margin-top: 2rem;">
-    <h3 style="margin-bottom: 1.5rem; font-weight: 600;">Daftar Video di Galeri</h3>
-    <table class="table">
-        <thead>
+<!-- Video List -->
+<div class="bg-white rounded-lg shadow-md overflow-x-auto">
+    <h3 class="text-xl font-bold text-gray-800 p-6">Daftar Video di Galeri</h3>
+    <table class="w-full min-w-full divide-y divide-gray-200">
+        <thead class="bg-gray-50">
             <tr>
-                <th style="width: 20%;">Preview Video</th>
-                <th>Judul</th>
-                <th>Tanggal Upload</th>
-                <th>Aksi</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Preview</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Judul</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tanggal Upload</th>
+                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Aksi</th>
             </tr>
         </thead>
-        <tbody>
-            <?php if ($result->num_rows > 0): ?>
+        <tbody class="bg-white divide-y divide-gray-200">
+            <?php if ($result && $result->num_rows > 0): ?>
                 <?php while($row = $result->fetch_assoc()): ?>
-                    <tr>
-                        <td>
-                            <div style="width:150px; height:84px; background:#000; border-radius:var(--radius); overflow:hidden;">
-                                <iframe src="<?php echo htmlspecialchars($row['url_embed_video']); ?>" frameborder="0" allowfullscreen style="width:100%; height:100%;"></iframe>
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4">
+                            <div class="w-32 aspect-w-16 aspect-h-9 rounded-md overflow-hidden">
+                                <iframe src="<?php echo htmlspecialchars($row['url_embed_video']); ?>" frameborder="0" allowfullscreen class="w-full h-full"></iframe>
                             </div>
                         </td>
-                        <td><?php echo htmlspecialchars($row['judul_video']); ?></td>
-                        <td><?php echo date('d M Y', strtotime($row['tanggal_upload'])); ?></td>
-                        <td class="action-buttons">
-                            <a href="delete_galeri_video.php?id=<?php echo $row['id']; ?>" class="btn btn-delete" onclick="return confirm('Yakin ingin menghapus video ini?');"><i class="fas fa-trash"></i> Hapus</a>
+                        <td class="px-6 py-4 text-sm text-gray-800 align-top"><?php echo htmlspecialchars($row['judul_video']); ?></td>
+                        <td class="px-6 py-4 text-sm text-gray-600 align-top"><?php echo date('d M Y', strtotime($row['tanggal_upload'])); ?></td>
+                        <td class="px-6 py-4 align-top">
+                            <a href="delete_galeri_video.php?id=<?php echo $row['id']; ?>" class="inline-flex items-center px-3 py-1.5 border border-transparent text-xs font-medium rounded-md text-white bg-red-600 hover:bg-red-700" onclick="return confirm('Yakin ingin menghapus video ini?');">
+                                <i class="fas fa-trash mr-1"></i> Hapus
+                            </a>
                         </td>
                     </tr>
                 <?php endwhile; ?>
             <?php else: ?>
                 <tr>
-                    <td colspan="4" style="text-align: center;">Belum ada video di galeri.</td>
+                    <td colspan="4" class="text-center py-12 text-gray-500">Belum ada video di galeri.</td>
                 </tr>
             <?php endif; ?>
         </tbody>

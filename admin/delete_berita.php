@@ -1,51 +1,44 @@
 <?php
-session_start();
 require_once '../includes/db_connection.php';
+require_once 'auth.php';
 
-// Periksa otentikasi dan otorisasi
-if (!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true) {
-    header("location: login.php");
-    exit;
-}
+if (isset($_GET['id']) && !empty($_GET['id'])) {
+    $id = $_GET['id'];
 
-$berita_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
-if ($berita_id <= 0) {
-    header("location: manage_berita.php");
-    exit;
-}
+    // Ambil nama file gambar sebelum menghapus record dari database
+    $sql_select_image = "SELECT gambar_thumbnail FROM berita WHERE id = ?";
+    if ($stmt_select = $conn->prepare($sql_select_image)) {
+        $stmt_select->bind_param("i", $id);
+        $stmt_select->execute();
+        $stmt_select->bind_result($gambar_thumbnail);
+        $stmt_select->fetch();
+        $stmt_select->close();
 
-// Ambil nama file gambar sebelum menghapus data dari DB
-$sql_select = "SELECT gambar_thumbnail FROM berita WHERE id = ?";
-if ($stmt_select = $conn->prepare($sql_select)) {
-    $stmt_select->bind_param("i", $berita_id);
-    $stmt_select->execute();
-    $stmt_select->bind_result($gambar_thumbnail);
-    $stmt_select->fetch();
-    $stmt_select->close();
-
-    // Hapus file gambar jika ada
-    if (!empty($gambar_thumbnail)) {
-        $file_path = "../assets/uploads/" . $gambar_thumbnail;
-        if (file_exists($file_path)) {
-            unlink($file_path);
+        // Hapus record dari database
+        $sql_delete = "DELETE FROM berita WHERE id = ?";
+        if ($stmt_delete = $conn->prepare($sql_delete)) {
+            $stmt_delete->bind_param("i", $id);
+            if ($stmt_delete->execute()) {
+                // Jika penghapusan dari database berhasil, hapus file gambar fisik
+                if (!empty($gambar_thumbnail) && file_exists('../assets/uploads/' . $gambar_thumbnail)) {
+                    unlink('../assets/uploads/' . $gambar_thumbnail);
+                }
+                header("location: manage_berita.php?status=success_delete");
+                exit();
+            } else {
+                // Handle error
+                header("location: manage_berita.php?status=error&message=Gagal menghapus berita dari database.");
+                exit();
+            }
+            $stmt_delete->close();
         }
-    }
-}
-
-// Hapus data dari database
-$sql_delete = "DELETE FROM berita WHERE id = ?";
-if ($stmt_delete = $conn->prepare($sql_delete)) {
-    $stmt_delete->bind_param("i", $berita_id);
-    if ($stmt_delete->execute()) {
-        header("location: manage_berita.php?status=success");
     } else {
-        header("location: manage_berita.php?status=error");
+        header("location: manage_berita.php?status=error&message=Gagal mengambil informasi gambar.");
+        exit();
     }
-    $stmt_delete->close();
+    $conn->close();
 } else {
-    header("location: manage_berita.php?status=error");
+    header("location: manage_berita.php?status=error&message=ID berita tidak valid.");
+    exit();
 }
-
-$conn->close();
-exit;
 ?>

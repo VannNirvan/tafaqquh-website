@@ -48,35 +48,46 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 ?>
 
 <?php if(!empty($error_msg)): ?>
-    <div class="error-message"><?php echo $error_msg; ?></div>
+    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg relative mb-6" role="alert">
+        <span class="block sm:inline"><?php echo $error_msg; ?></span>
+    </div>
 <?php endif; ?>
 
-<div class="form-card">
-    <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post" enctype="multipart/form-data">
-        <div class="form-group">
-            <label for="judul">Judul Berita</label>
-            <input type="text" name="judul" id="judul" class="form-control" value="<?php echo htmlspecialchars($judul); ?>" required>
+<div class="bg-white p-8 rounded-lg shadow-md">
+    <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post" enctype="multipart/form-data" class="space-y-6">
+        <div>
+            <label for="judul" class="block text-sm font-medium text-gray-700">Judul Berita</label>
+            <input type="text" name="judul" id="judul" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1B5E20] focus:border-[#1B5E20]" value="<?php echo htmlspecialchars($judul); ?>" required>
         </div>
-        <div class="form-group">
-            <label for="konten">Konten Berita</label>
-            <textarea name="konten" id="konten" class="form-control" rows="20"><?php echo htmlspecialchars($konten); ?></textarea>
+        
+        <div>
+            <label for="konten" class="block text-sm font-medium text-gray-700">Konten Berita</label>
+            <textarea name="konten" id="konten" class="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1B5E20] focus:border-[#1B5E20]" rows="15"><?php echo htmlspecialchars($konten); ?></textarea>
         </div>
-        <div class="form-group">
-            <label>Gambar Thumbnail</label>
-            <div class="file-input-wrapper">
-                <input type="file" name="gambar" id="gambar" class="form-control-file" required onchange="document.getElementById('file-name-berita').innerHTML = this.files[0].name">
-                <span><i class="fas fa-cloud-upload-alt"></i> Klik atau jatuhkan file di sini</span>
+        
+        <div>
+            <label class="block text-sm font-medium text-gray-700">Gambar Thumbnail</label>
+            <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md">
+                <div class="space-y-1 text-center">
+                    <i class="fas fa-cloud-upload-alt mx-auto h-12 w-12 text-gray-400"></i>
+                    <div class="flex text-sm text-gray-600">
+                        <label for="gambar" class="relative cursor-pointer bg-white rounded-md font-medium text-[#1B5E20] hover:text-[#103d13] focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-[#1B5E20]">
+                            <span>Unggah sebuah file</span>
+                            <input type="file" name="gambar" id="gambar" class="sr-only" required onchange="document.getElementById('file-name-berita').innerHTML = this.files[0].name">
+                        </label>
+                        <p class="pl-1">atau jatuhkan di sini</p>
+                    </div>
+                    <p class="text-xs text-gray-500">PNG, JPG, GIF hingga 10MB</p>
+                    <p id="file-name-berita" class="text-sm text-gray-800 font-semibold"></p>
+                </div>
             </div>
-            <p id="file-name-berita" style="margin-top: 10px; color: var(--text-muted);"></p>
-            <small>Tipe file yang diizinkan: JPG, JPEG, PNG, GIF.</small>
         </div>
-        <div class="form-group">
-            <button type="submit" class="btn btn-submit">Simpan Berita</button>
-            <a href="manage_berita.php" class="btn" style="margin-left: 10px; background-color: var(--text-muted); color: white;">Batal</a>
+
+        <div class="flex items-center gap-4 pt-4">
+            <button type="submit" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-[#1B5E20] hover:bg-[#103d13] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1B5E20]">Simpan Berita</button>
+            <a href="manage_berita.php" class="inline-flex justify-center py-2 px-4 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500">Batal</a>
         </div>
     </form>
 </div>
-
-
 
 <?php require_once 'footer_admin.php'; ?>

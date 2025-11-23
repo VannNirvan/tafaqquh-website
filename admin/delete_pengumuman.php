@@ -1,32 +1,25 @@
 <?php
-session_start();
 require_once '../includes/db_connection.php';
+require_once 'auth.php';
 
-if (!isset($_SESSION["loggedin"]) || $_SESSION["loggedin"] !== true) {
-    header("location: login.php");
-    exit;
-}
+if (isset($_GET['id']) && !empty($_GET['id'])) {
+    $id = $_GET['id'];
 
-$pengumuman_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
-if ($pengumuman_id <= 0) {
-    header("location: manage_pengumuman.php");
-    exit;
-}
-
-// Hapus data dari database
-$sql_delete = "DELETE FROM pengumuman WHERE id = ?";
-if ($stmt_delete = $conn->prepare($sql_delete)) {
-    $stmt_delete->bind_param("i", $pengumuman_id);
-    if ($stmt_delete->execute()) {
-        header("location: manage_pengumuman.php?status=success");
-    } else {
-        header("location: manage_pengumuman.php?status=error");
+    $sql = "DELETE FROM pengumuman WHERE id = ?";
+    if ($stmt = $conn->prepare($sql)) {
+        $stmt->bind_param("i", $id);
+        if ($stmt->execute()) {
+            header("location: manage_pengumuman.php?status=success_delete");
+            exit();
+        } else {
+            header("location: manage_pengumuman.php?status=error&message=Gagal menghapus pengumuman.");
+            exit();
+        }
+        $stmt->close();
     }
-    $stmt_delete->close();
+    $conn->close();
 } else {
-    header("location: manage_pengumuman.php?status=error");
+    header("location: manage_pengumuman.php?status=error&message=ID pengumuman tidak valid.");
+    exit();
 }
-
-$conn->close();
-exit;
 ?>

@@ -12,8 +12,8 @@
     --gold-accent: #C09553;    /* A more subtle Gold */
     --gray-text: #4A4A4A;
     --dark-gray: #333333;
-    --font-heading: 'Poppins', sans-serif;
-    --font-body: 'Poppins', sans-serif;
+    --font-heading: 'Georgia', serif;
+    --font-body: 'Open Sans', sans-serif;
     --shadow-light: 0 4px 10px rgba(0, 0, 0, 0.06);
     --shadow-strong: 0 8px 25px rgba(0, 0, 0, 0.12);
     --radius-sm: 4px;
@@ -648,20 +648,6 @@ img {
 
 /* === RESPONSIVE DESIGN === */
 @media (max-width: 992px) {
-    .navbar-menu {
-        display: none;
-        position: absolute;
-        top: 80px;
-        left: 0;
-        width: 100%;
-        background-color: var(--white);
-        box-shadow: var(--shadow-light);
-        flex-direction: column;
-    }
-
-    .navbar-menu.active {
-        display: flex;
-    }
 
     .navbar-nav {
         flex-direction: column;
@@ -716,4 +702,9 @@ img {
     .hero-content h1 { font-size: 2rem; }
     .hero-content p { font-size: 1rem; }
     .hero-announcement-ticker .ticker-label { display: none; }
+}
+@media (max-width: 768px) {
+    .hero-carousel > div:not(:first-child) {
+        display: none;
+    }
 }

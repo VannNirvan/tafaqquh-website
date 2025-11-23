@@ -33,41 +33,44 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
 }
 ?>
 
-<div class="container" style="margin-top: 2rem; margin-bottom: 2rem;">
-    <div class="page-content">
+<div class="container mx-auto my-8 md:my-12">
+    <div class="bg-white rounded-lg shadow-lg p-6 md:p-8 lg:p-12">
         <?php if ($berita): ?>
-        <article>
-            <h1 style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--dark-gray);">
-                <?php echo htmlspecialchars($berita['judul']); ?></h1>
-            <div style="color: var(--text-muted); margin-bottom: 1.5rem; font-family: var(--font-heading);">
-                <span>Oleh: <strong><?php echo htmlspecialchars($berita['author'] ?? 'Admin'); ?></strong></span> |
+        <article class="prose lg:prose-xl max-w-none">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                <?php echo htmlspecialchars($berita['judul']); ?>
+            </h1>
+            <div class="text-gray-600 mb-6">
+                <span class="font-semibold">Oleh: <?php echo htmlspecialchars($berita['author'] ?? 'Admin'); ?></span> |
                 <span><?php echo date('d F Y', strtotime($berita['tanggal_post'])); ?></span>
             </div>
 
             <?php 
-                    $image_path = !empty($berita['gambar_thumbnail']) 
-                                  ? BASE_URL . 'assets/uploads/' . htmlspecialchars($berita['gambar_thumbnail']) 
-                                  : '';
-                ?>
+                $image_path = !empty($berita['gambar_thumbnail']) 
+                              ? BASE_URL . 'assets/uploads/' . htmlspecialchars($berita['gambar_thumbnail']) 
+                              : '';
+            ?>
             <?php if($image_path): ?>
-            <div>
+            <div class="my-8">
                 <img src="<?php echo $image_path; ?>" alt="<?php echo htmlspecialchars($berita['judul']); ?>"
-                    style="max-width: 750px; width: 100%; height: auto; display: block; margin: 2rem auto; border-radius: var(--radius-md); box-shadow: var(--shadow-strong);">
+                    class="rounded-lg shadow-md mx-auto w-full md:w-2/3">
             </div>
             <?php endif; ?>
 
-            <div class="article-content" style="font-size: 1.1rem; line-height: 1.8;">
+            <div class="article-content">
                 <?php echo $berita['konten']; ?>
             </div>
         </article>
-        <a href="<?php echo BASE_URL; ?>index.php" class="btn-primary" style="margin-top: 3rem;">&larr; Kembali ke
-            Halaman Utama</a>
+        <div class="mt-8 pt-8 border-t">
+            <a href="<?php echo BASE_URL; ?>index.php" class="inline-block bg-green-700 text-white font-semibold px-6 py-3 rounded-md hover:bg-green-800 transition-colors">&larr; Kembali ke Halaman Utama</a>
+        </div>
         <?php else: ?>
-        <div style="text-align: center;">
-            <h1>Berita Tidak Ditemukan</h1>
-            <p style="margin-top: 1rem;">Maaf, berita yang Anda cari tidak dapat ditemukan.</p>
-            <a href="<?php echo BASE_URL; ?>index.php" class="btn-primary" style="margin-top: 2rem;">Kembali ke Halaman
-                Utama</a>
+        <div class="text-center py-12">
+            <h1 class="text-3xl font-bold text-gray-700">Berita Tidak Ditemukan</h1>
+            <p class="mt-4 text-gray-500">Maaf, berita yang Anda cari tidak dapat ditemukan.</p>
+            <div class="mt-8">
+                <a href="<?php echo BASE_URL; ?>index.php" class="inline-block bg-green-700 text-white font-semibold px-6 py-3 rounded-md hover:bg-green-800 transition-colors">Kembali ke Halaman Utama</a>
+            </div>
         </div>
         <?php endif; ?>
     </div>
