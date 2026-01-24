@@ -58,4 +58,17 @@ function get_active_announcements($conn) {
     return $announcements;
 }
 
+function get_all_content_settings($conn) {
+    $settings = [];
+    $sql = "SELECT setting_key, setting_value, keterangan, type FROM content_settings";
+    $result = $conn->query($sql);
+
+    if ($result && $result->num_rows > 0) {
+        while ($row = $result->fetch_assoc()) {
+            $settings[$row['setting_key']] = $row;
+        }
+    }
+    return $settings;
+}
+
 ?>

@@ -16,7 +16,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $error_msg = "Semua field wajib diisi.";
     } else {
         // Hash password (menggunakan base64_encode seperti yang ditemukan di login_process.php)
-        $hashed_password = base64_encode($password);
+        $hashed_password = $password;
 
         $sql = "INSERT INTO users (nama_lengkap, username, password, role) VALUES (?, ?, ?, ?)";
         if ($stmt = $conn->prepare($sql)) {

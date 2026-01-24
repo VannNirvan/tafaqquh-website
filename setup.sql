@@ -46,11 +46,11 @@ CREATE TABLE `pengumuman` (
 ) ENGINE=InnoDB;
 
 -- Sisipkan data pengguna default
--- Password untuk 'master' adalah 'masterpassword' (di-hash dengan BCRYPT)
+-- Password untuk 'master' adalah 'masterpassword'
 INSERT INTO `users` (`username`, `password`, `nama_lengkap`, `role`) VALUES
-('master', '$2y$10$VOD5m8p7a.S2rblmgs.BfO91bSg3s2wz4.X2a.U/E5v8a.N6b.I9O', 'Master Admin', 'MASTER'),
--- Password untuk 'admin' adalah 'adminpassword' (di-hash dengan BCRYPT)
-('admin', '$2y$10$E9.E/8.J7.Z5.A3.B/C.D/E.F.G.H.I.J.K.L.M.N.O.P.Q.R.S', 'Admin Berita', 'ADMIN');
+('master', 'masterpassword', 'Master Admin', 'MASTER'),
+-- Password untuk 'admin' adalah 'adminpassword'
+('admin', 'adminpassword', 'Admin Berita', 'ADMIN');
 
 -- Sisipkan data pengumuman contoh
 INSERT INTO `pengumuman` (`isi_pengumuman`, `status`) VALUES

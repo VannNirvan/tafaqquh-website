@@ -39,7 +39,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $stmt->bind_result($id, $username, $hashed_password, $role, $nama_lengkap);
                 if ($stmt->fetch()) {
                     // Verifikasi password
-                    if (base64_decode($hashed_password) == $password) { // Insecure: Using base64 as requested
+                    if ($hashed_password == $password) {
                         // Password benar, mulai sesi baru
                         session_regenerate_id();
                         

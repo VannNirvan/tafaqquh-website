@@ -32,7 +32,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     } else {
         if (!empty($password)) {
             // Hash password jika diisi
-            $hashed_password = base64_encode($password);
+            $hashed_password = $password;
             $sql = "UPDATE users SET nama_lengkap = ?, username = ?, password = ?, role = ? WHERE id = ?";
             if ($stmt = $conn->prepare($sql)) {
                 $stmt->bind_param("ssssi", $nama_lengkap, $username, $hashed_password, $role, $id);

@@ -2,6 +2,9 @@
 // Sertakan file otentikasi utama. Ini akan menangani pengecekan sesi.
 require_once 'auth.php';
 
+// Sertakan file konfigurasi untuk mendefinisikan konstanta seperti BASE_URL
+require_once '../includes/config.php';
+
 // Mendapatkan nama file saat ini untuk menandai menu aktif
 $current_page = basename($_SERVER['PHP_SELF']);
 ?>
@@ -36,6 +39,7 @@ $current_page = basename($_SERVER['PHP_SELF']);
                             'manage_galeri_foto.php' => ['icon' => 'fa-images', 'label' => 'Galeri Foto', 'pages' => ['manage_galeri_foto.php']],
                             'manage_galeri_video.php' => ['icon' => 'fa-video', 'label' => 'Galeri Video', 'pages' => ['manage_galeri_video.php']],
                             'manage_pengumuman.php' => ['icon' => 'fa-bullhorn', 'label' => 'Pengumuman', 'pages' => ['manage_pengumuman.php', 'edit_pengumuman.php']],
+                            'manage_konten.php' => ['icon' => 'fa-file-alt', 'label' => 'Konten Halaman', 'pages' => ['manage_konten.php']],
                         ];
                         $admin_items = [
                             'manage_users.php' => ['icon' => 'fa-users-cog', 'label' => 'Manajemen User', 'pages' => ['manage_users.php', 'add_user.php', 'edit_user.php']]
